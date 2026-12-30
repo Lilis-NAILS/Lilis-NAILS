@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lili's Nails — Lookbook &amp; Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Home Icon Button left of PRESS ONS */
+        .nav-home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bar-ink);
+            padding: 4px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-home-btn:hover {
+            color: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Discount & Sale Price Styling */
+        .price-old {
+            color: var(--muted);
+            font-weight: 400;
+            font-size: 13px;
+            margin-right: 6px;
+            text-decoration: line-through;
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--accent-dark);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+        }
+
+        .modal-sale-tag {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            background: var(--blush);
+            color: var(--accent-dark);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement">
+        OPEN EVERY DAY · 11:00 AM – 9:00 PM · PRESS ON NAILS SALE: 2,000 DA (WAS 3,000 DA)
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="brand-stacked">
+            <span>L I L I</span>
+            <span>N A I L S</span>
+        </a>
+
+        <nav class="nav-links">
+            <!-- Home Logo Button to the left of PRESS ONS -->
+            <a href="index.html" class="nav-home-btn" aria-label="Home" title="Home">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                    <path d="M9 21v-6h6v6"></path>
+                </svg>
+            </a>
+
+            <a href="#collection">PRESS ONS ⌄</a>
+            <a href="#collection">CUSTOM PRESS ONS</a>
+            <a href="#collection">NAIL ART ⌄</a>
+            <a href="journal.html">JOURNAL</a>
+            <a href="#contact">STUDIO</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#collection" class="outline-cta">BOOK AN APPOINTMENT</a>
+
+            <button class="icon-btn" id="search-trigger" type="button" aria-label="Search sets">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+            </button>
+
+            <button class="icon-btn" id="bag-trigger" type="button" aria-label="Open booking bag">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 7h12l1 13H5L6 7z"></path>
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                </svg>
+                <span class="bag-badge" id="bag-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+        <input type="search" id="nail-search" placeholder="Search styles (e.g., French, Milky White, Press on...)" aria-label="Search nail sets">
+    </div>
+
+    <section class="hero-banner">
+        <img class="hero-photo" src="nails.jpg" alt="Dark Cherry Gloss almond nails">
+        <div class="hero-scrim"></div>
+
+        <div class="hero-overlay-copy">
+            <h1>Dark Cherry Gloss</h1>
+            <p>Signature Collection · 2,000 DA</p>
+            <div class="hero-cta-row">
+                <button class="hero-btn" id="hero-customize-btn" type="button">Customize &amp; Book</button>
+                <a class="hero-link" href="#collection">Explore Lookbook</a>
+            </div>
+        </div>
+
+        <div class="promo-card" id="promo-card">
+            <button class="promo-close" id="promo-close" type="button" aria-label="Dismiss promotion">×</button>
+            <a href="#collection">Book on WhatsApp,<br>Get 10% Off</a>
+        </div>
+    </section>
+
+    <main id="collection" class="collection">
+        <div class="section-head">
+            <span class="eyebrow">Season Edit · 2,000 DA</span>
+            <h2>The Lookbook</h2>
+            <p>Tap any set to choose your nail shape, finish, and add-ons before booking.</p>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="tablist"></div>
+        <div class="nail-grid" id="nail-grid"></div>
+    </main>
+
+    <section class="highlights" aria-label="Studio Care & Booking Info">
+        <div class="highlight-item">
+            <span class="highlight-num">01</span>
+            <h3>Cuticle Care</h3>
+            <p>Apply cuticle oil daily to keep your gel flexible and your natural nail beds hydrated.</p>
+        </div>
+        <div class="highlight-item">
+            <span class="highlight-num">02</span>
+            <h3>Gentle Removal</h3>
+            <p>Never peel off gel or press-ons. Book a gentle soak-off or use warm oil for removal.</p>
+        </div>
+        <div class="highlight-item">
+            <span class="highlight-num">03</span>
+            <h3>Easy Booking</h3>
+            <p>Every signature set is 2,000 DA. Add extras in your bag and send one WhatsApp message.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section-head">
+            <span class="eyebrow">Visit Us</span>
+            <h2>Contact Lili's Nails</h2>
+            <p>Stay connected, find our studio, or message us directly.</p>
+        </div>
+
+        <div class="contact-grid">
+            <a class="contact-card" href="https://wa.me" target="_blank" rel="noopener">
+                <h3>WhatsApp</h3>
+                <p>Chat &amp; Book Directly</p>
+            </a>
+            <a class="contact-card" href="https://instagram.com._" target="_blank" rel="noopener">
+                <h3>Instagram</h3>
+                <p>@lilis_nails._</p>
+            </a>
+            <a class="contact-card" href="#contact">
+                <h3>Location</h3>
+                <p>Find us on Google Maps</p>
+            </a>
+            <div class="contact-card">
+                <h3>Opening Hours</h3>
+                <p>Every day · 11:00 AM – 9:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close="true"></div>
+        <div class="pdp-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" type="button" data-close="true" aria-label="Close modal">×</button>
+
+            <div class="pdp-thumbs" id="modal-thumbs"></div>
+
+            <div class="pdp-main-media">
+                <img id="modal-image" src="" alt="">
+            </div>
+
+            <div class="pdp-info">
+                <h3 id="modal-title"></h3>
+
+                <div class="pdp-tag-row">
+                    <span id="modal-category"></span>
+                    <span>◇</span>
+                </div>
+
+                <div class="pdp-price" id="modal-price"></div>
+
+                <div class="pdp-stars">
+                    ★★★★★ <span>Signature Studio Set</span>
+                </div>
+
+                <div class="pdp-divider"></div>
+
+                <p class="pdp-perk">Open daily · 11:00 AM – 9:00 PM · Instant WhatsApp booking</p>
+
+                <button class="pdp-add-btn" id="add-to-bag" type="button">ADD TO BAG</button>
+
+                <p class="pdp-guarantee">Clean prep &amp; glossy gel finish · 2,000 DA base price</p>
+
+                <p class="pdp-desc" id="modal-desc"></p>
+
+                <div class="option-group">
+                    <span class="option-label">Shape</span>
+                    <div class="swatch-row" id="shape-options">
+                        <button class="swatch active" type="button" data-value="Amande">Amande</button>
+                        <button class="swatch" type="button" data-value="Carré">Carré</button>
+                        <button class="swatch" type="button" data-value="Ballerina">Ballerina</button>
+                        <button class="swatch" type="button" data-value="Ovale">Ovale</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Finish</span>
+                    <div class="swatch-row" id="finish-options">
+                        <button class="swatch active" type="button" data-value="Brillante">Brillante</button>
+                        <button class="swatch" type="button" data-value="Lactée">Lactée</button>
+                        <button class="swatch" type="button" data-value="Matte">Matte</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Optional Add-ons</span>
+                    <div class="addon-list" id="addon-options">
+                        <label><input type="checkbox" value="Dépose gel (+500 DA)" data-price="500"> Dépose gel (+500 DA)</label>
+                        <label><input type="checkbox" value="Charms / 3D (+500 DA)" data-price="500"> Charms / 3D (+500 DA)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Bag Drawer -->
+    <div class="bag-drawer" id="bag-drawer" aria-hidden="true">
+        <div class="bag-backdrop" data-bag-close="true"></div>
+        <aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+            <div class="bag-header">
+                <h3 id="bag-title">Your Booking Bag</h3>
+                <button class="bag-close" type="button" data-bag-close="true" aria-label="Close booking bag">×</button>
+            </div>
+            <div class="bag-items" id="bag-items"></div>
+            <div class="bag-footer">
+                <div class="bag-total-row">
+                    <span>Total</span>
+                    <span id="bag-total">0 DA</span>
+                </div>
+                <a class="btn btn-primary bag-checkout" id="bag-checkout" href="#" target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
+            </div>
+        </aside>
+    </div>
+
+    <button class="mobile-book-bar" id="mobile-bag-trigger" type="button">
+        Booking Bag (<span id="mobile-bag-count">0</span>)
+    </button>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Lili's Nails. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

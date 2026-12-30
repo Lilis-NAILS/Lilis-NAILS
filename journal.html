@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lili's Nails Journal — History of nail art, culture, and manicure evolution.">
+    <title>Journal — Lili's Nails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement">
+        OPEN EVERY DAY · 11:00 AM – 9:00 PM · PRESS ON NAILS SALE: 2,000 DA (WAS 3,000 DA)
+    </div>
+
+    <!-- Editorial Header -->
+    <header class="site-header">
+        <a class="brand-stacked" href="index.html" aria-label="Lili's Nails Home">
+            <span>L I L I</span>
+            <span>N A I L S</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="index.html" class="nav-home-btn" aria-label="Home" title="Home">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                    <path d="M9 21v-6h6v6"></path>
+                </svg>
+            </a>
+            <a href="index.html#collection">PRESS ONS ⌄</a>
+            <a href="index.html#collection">CUSTOM PRESS ONS</a>
+            <a href="index.html#collection">NAIL ART ⌄</a>
+            <a href="journal.html" class="active-nav">JOURNAL</a>
+            <a href="index.html#contact">STUDIO</a>
+        </nav>
+
+        <div class="header-actions">
+            <a class="outline-cta"
+               href="https://wa.me/213674649441?text=Hello%20Lili%27s%20Nails%2C%20I%20would%20like%20to%20book%20an%20appointment."
+               target="_blank"
+               rel="noopener noreferrer">
+                BOOK AN APPOINTMENT
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="journal-page">
+            <div class="section-head">
+                <span class="eyebrow">The Editorial Archive</span>
+                <h1>Journal</h1>
+                <p>Exploring the cultural history, artistry, and evolution of nail adornment across eras.</p>
+            </div>
+
+            <div class="journal-grid">
+                <article class="journal-card" data-article="ancient">
+                    <div class="journal-media">
+                        <img src="journal_ancient.jpg" alt="Ancient Egyptian henna and ochre nail staining artifacts" loading="lazy">
+                    </div>
+                    <div class="journal-body">
+                        <span class="journal-date">OCTOBER 24, 2024</span>
+                        <h3>From Henna to Royalty: Ancient Origins of Nail Art</h3>
+                        <p>Tracing 5,000 years of nail adornment, from Babylonian solid gold manicures to ancient Egyptian henna and vegetable dyes worn by Cleopatra and Nefertiti.</p>
+                    </div>
+                </article>
+
+                <article class="journal-card" data-article="imperial">
+                    <div class="journal-media">
+                        <img src="journal_imperial.jpg" alt="Antique Qing Dynasty ornate gold and jade nail guard" loading="lazy">
+                    </div>
+                    <div class="journal-body">
+                        <span class="journal-date">NOVEMBER 12, 2024</span>
+                        <h3>Dynastic Splendor: The Nail Guards of the Qing Dynasty</h3>
+                        <p>How imperial court ladies and scholars used elaborate gold, silver, and jade finger guards (zhijia tao) as symbols of status, leisure, and intricate handicraft.</p>
+                    </div>
+                </article>
+
+                <article class="journal-card" data-article="modern">
+                    <div class="journal-media">
+                        <img src="journal_modern_car.jpg" alt="Vintage 1920s automobile lacquer and early manicure bottles" loading="lazy">
+                    </div>
+                    <div class="journal-body">
+                        <span class="journal-date">DECEMBER 05, 2024</span>
+                        <h3>From Automotive Lacquer to 1920s Manicure Salons</h3>
+                        <p>How the invention of nitrocellulose car paint in the 1920s inspired makeup pioneers to create the modern liquid nail polish we know today.</p>
+                    </div>
+                </article>
+
+                <article class="journal-card" data-article="french">
+                    <div class="journal-media">
+                        <img src="journal_french_manicure.jpg" alt="Classic 1970s Hollywood French manicure aesthetic" loading="lazy">
+                    </div>
+                    <div class="journal-body">
+                        <span class="journal-date">JANUARY 18, 2025</span>
+                        <h3>The Hollywood Birth of the Classic French Manicure</h3>
+                        <p>Created in 1975 by Jeff Pink for Hollywood directors needing a versatile set that matched every costume change, transforming onto global runways.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Wikipedia-Style Article Modal -->
+    <div id="wiki-modal" class="wiki-modal" aria-hidden="true">
+        <div class="wiki-backdrop" data-wiki-close="true"></div>
+        <div class="wiki-sheet" role="dialog" aria-modal="true" aria-labelledby="wiki-title">
+            <button id="wiki-close" class="wiki-close" type="button" aria-label="Close article">&times;</button>
+            <header class="wiki-header">
+                <span id="wiki-date" class="wiki-eyebrow"></span>
+                <h1 id="wiki-title"></h1>
+                <p id="wiki-subtitle" class="wiki-subtitle"></p>
+            </header>
+            <div class="wiki-layout">
+                <div id="wiki-body" class="wiki-content"></div>
+                <aside id="wiki-infobox" class="wiki-infobox"></aside>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Lili's Nails. All rights reserved.</p>
+    </footer>
+
+    <script src="journal.js"></script>
+</body>
+
+</html>
